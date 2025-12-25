@@ -107,5 +107,86 @@
       bottom: -30px;
       font-size: 18px;
       animation: floatUp linear infinite;
-      opacity
+      opacity: 0.5;
+      color: #f78fb3;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      10% { opacity: 0.5; }
+      to {
+        transform: translateY(-120vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Feliz Navidad, Brendita</h1>
+    <div class="heart">🎄💖</div>
+
+    <p>
+      Quise hacer algo especial para ti,<br>
+      hecho con mucho cariño.
+    </p>
+
+    <p>
+      Gracias por iluminar mis días<br>
+      y hacerlos más lindos.
+    </p>
+
+    <button onclick="revealGift()">Ver mi regalo ✨</button>
+
+    <div class="gift" id="gift">
+      Balayage ✨
+    </div>
+
+    <div class="footer">
+      Con todo mi amor 💕
+    </div>
+  </div>
+
+  <script>
+    function revealGift() {
+      const gift = document.getElementById("gift");
+      gift.classList.add("show");
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.className = "floating-heart";
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 10000);
+      }
+    }
+  </script>
+
+</body>
+</html>
 
