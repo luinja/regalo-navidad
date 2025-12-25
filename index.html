@@ -5,37 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Feliz Navidad, Brendita</title>
 
-  <!-- Preview bonito en WhatsApp -->
   <meta property="og:title" content="Feliz Navidad, Brendita 🎄" />
   <meta property="og:description" content="Tengo una sorpresa especial solo para ti 💕" />
   <meta property="og:type" content="website" />
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Segoe UI', system-ui, sans-serif;
       background: linear-gradient(135deg, #f8cdda, #fbd3e9);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       color: #5a2a44;
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
       border-radius: 28px;
       padding: 36px 28px;
       max-width: 420px;
       width: 90%;
       text-align: center;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.15);
       animation: fadeIn 1.2s ease;
+      position: relative;
+      z-index: 2;
     }
 
     h1 {
@@ -55,65 +55,57 @@
       margin: 14px 0;
     }
 
-    .gift-label {
-      margin-top: 22px;
-      font-size: 15px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #a14b7b;
+    button {
+      margin-top: 26px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #f78fb3, #fbc2eb);
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(247, 143, 179, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 18px 45px rgba(247, 143, 179, 0.7);
     }
 
     .gift {
-      margin-top: 10px;
+      margin-top: 28px;
       font-size: 26px;
       font-weight: 700;
-      padding: 16px;
-      border-radius: 18px;
+      padding: 18px;
+      border-radius: 20px;
       background: linear-gradient(135deg, #f7a1c4, #fbc2eb);
       color: white;
-      box-shadow: 0 15px 40px rgba(241, 120, 178, 0.45);
+      box-shadow: 0 18px 45px rgba(241, 120, 178, 0.45);
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.6s ease;
+      display: none;
+    }
+
+    .gift.show {
+      display: block;
+      opacity: 1;
+      transform: scale(1);
     }
 
     .footer {
-      margin-top: 26px;
+      margin-top: 24px;
       font-size: 14px;
       opacity: 0.8;
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
-</head>
+    /* Corazones flotando */
+    .floating-heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 18px;
+      animation: floatUp linear infinite;
+      opacity
 
-<body>
-  <div class="card">
-    <h1>Feliz Navidad, Brendita</h1>
-    <div class="heart">🎄💖</div>
-
-    <p>
-      Quise hacer algo diferente para ti,<br>
-      algo tan especial como tú.
-    </p>
-
-    <p>
-      Gracias por iluminar mis días<br>
-      y por ser parte de mi vida.
-    </p>
-
-    <div class="gift-label">Tu regalo es</div>
-    <div class="gift">Balayage ✨</div>
-
-    <div class="footer">
-      Con todo mi cariño 💕
-    </div>
-  </div>
-</body>
-</html>
